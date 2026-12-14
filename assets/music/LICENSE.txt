@@ -1,0 +1,10 @@
+Bossa Nova
+Artist: Joth
+Author's release and license declaration: https://opengameart.org/content/bossa-nova
+Original recording: https://opengameart.org/sites/default/files/8bit%20Bossa.mp3
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The author's original MP3 is bundled unchanged as joth-bossa-nova.mp3.
+SHA-256: 0ee835fd279ac5fa15f9346744cbafc2ba800c1c0671b78ca9abe2b4353402f7

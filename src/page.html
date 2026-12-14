@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ddd9bb"><title>午后积木室 · PICO 3D 打砖块</title>
+<style>/* INLINE_STYLE */</style></head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="i-vr" viewBox="0 0 24 24"><path d="M4 6h16l2 5v5a2 2 0 0 1-2 2h-4l-3-3h-2l-3 3H4a2 2 0 0 1-2-2v-5zM6 11h3m6 0h3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zM12 6v14"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 6h10m4 0h4M3 12h3m4 0h11M3 18h11m4 0h3"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="m3 9 4 0 5-5v16l-5-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="m3 9 4 0 5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 4h12v4c0 6-3 8-6 8S6 14 6 8zM6 6H3v2q0 4 5 4m10-6h3v2q0 4-5 4m-4 4v4m-4 1h8"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 3.8 12C-1 5.5 7.1.6 12 7.1 16.9.6 25 5.5 20.2 12z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.2 6.8 1-4.9 4.8 1.1 6.8-6-3.2-6 3.2 1.1-6.8-4.9-4.8 6.8-1z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="m10 3-.7 2.6-2 .9-2.5-1.2-2 2 1.2 2.5-.9 2L.5 12l.8 2.8 2.7.2 1.4 1.7-.7 2.6 2.4 1.5 2.2-1.6 2.2.2L13 22l2.8-.8.2-2.7 1.7-1.4 2.6.7 1.5-2.4-1.6-2.2.2-2.2 2.2-1.5-.8-2.8-2.7-.2-1.7-1.4.7-2.6-2.4-1.5-2.2 1.6z" transform="translate(1 1) scale(.9)"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M5 6a8 8 0 1 1-1 10M5 2v5h5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M11 4H4v16h7m-2-8h12m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></symbol>
+</defs></svg>
+<div id="shell"><main id="stage" aria-label="三维玩具房游戏场景">
+<canvas id="world" aria-label="立体打砖块球台"></canvas><div class="edge-light" aria-hidden="true"></div>
+<header class="scene-bar"><div class="maker"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>积木游艺社</strong><small>POCKET PLAY CLUB</small></div></div>
+<nav aria-label="游戏工具"><button id="audio-btn" class="tool square" aria-label="全部静音"></button><button class="tool square" id="full-btn" title="进入全屏" aria-label="进入全屏"><svg class="icon"><use href="#i-expand"/></svg></button><button class="tool" id="vr-btn"><svg class="icon"><use href="#i-vr"/></svg><span>进入 VR</span></button></nav></header>
+<div id="interface">
+<section id="copy" class="floating" aria-label="游戏界面"></section>
+<div class="stage-msg" id="stage-msg" aria-live="polite"></div>
+<div id="power-strip" class="power-strip" aria-label="当前能力"></div>
+<div id="message" role="status" hidden></div>
+<output id="input-status" hidden aria-label="VR 输入诊断"></output>
+</div>
+<div class="scene-foot"><span id="footer-tip"></span><span class="score-label" id="music-credit"><svg class="icon"><use href="#i-note"/></svg> Bossa Nova <i> / </i> Joth</span></div>
+</main></div><noscript>请开启 JavaScript 以运行 3D 游戏。</noscript>
+<!-- BUNDLE -->
+</body></html>
